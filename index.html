@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agüita de Coco · Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink-50:#FDECEF; --pink-100:#F9DCE2; --pink-200:#F7CAD4;
+      --pink-400:#D86B88; --pink-500:#C85676; --pink-600:#B24766; --pink-800:#8A2E44;
+      --sand:#F5E6CC; --ink:#1F2937; --muted:#6B7280; --white:#FFFFFF;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif; color:var(--ink); background:linear-gradient(180deg,var(--pink-50),#fff)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px; margin:0 auto; padding:1rem}
+    .header{position:sticky; top:0; z-index:20; backdrop-filter:saturate(180%) blur(8px); background:rgba(255,255,255,.75); border-bottom:1px solid rgba(0,0,0,.06)}
+    .nav{display:flex; align-items:center; gap:1rem; padding:.75rem 0}
+    .brand{display:flex; align-items:center; gap:.75rem}
+    .brand img{height:40px; width:auto}
+    .brand h1{font-size:1.25rem; margin:0; font-weight:700; letter-spacing:.5px}
+    .searchbar{display:flex; gap:.5rem; align-items:center; margin-left:auto}
+    .searchbar input{width:min(50vw,420px); padding:.75rem 1rem; border:1px solid rgba(0,0,0,.08); border-radius:999px; background:#fff; outline:none; transition:border-color .2s, box-shadow .2s}
+    .searchbar input:focus{border-color:var(--pink-400); box-shadow:0 0 0 4px rgba(216,107,136,.15)}
+    .cart{position:relative; display:inline-flex; align-items:center; justify-content:center; height:40px; width:40px; border-radius:999px; background:var(--pink-500); color:#fff; box-shadow:0 6px 14px rgba(200,86,118,.35)}
+    .cart small{position:absolute; top:-6px; right:-6px; background:var(--pink-800); color:#fff; padding:2px 6px; border-radius:999px; font-size:.7rem}
+    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:1.5rem; align-items:center; margin:1.25rem 0}
+    .hero-card{background:linear-gradient(135deg,var(--pink-100),var(--sand)); border:1px solid rgba(0,0,0,.06); border-radius:24px; padding:2rem; box-shadow:0 10px 30px rgba(200,86,118,.15)}
+    .hero h2{margin:0 0 .5rem; font-size:clamp(1.4rem,2.5vw,2rem)}
+    .hero p{margin:.25rem 0 1rem; color:var(--muted)}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; background:var(--pink-500); color:#fff; padding:.75rem 1rem; border-radius:14px; font-weight:600; box-shadow:0 10px 20px rgba(200,86,118,.25); transition:transform .12s ease, background .2s}
+    .btn:hover{transform:translateY(-2px); background:var(--pink-600)}
+    .content{display:grid; grid-template-columns:260px 1fr; gap:1.25rem}
+    .sidebar{position:sticky; top:84px; align-self:start; background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:18px; padding:1rem; box-shadow:0 6px 18px rgba(0,0,0,.05)}
+    .sidebar h3{margin:.25rem 0 1rem; font-size:1rem; letter-spacing:.4px}
+    .chips{display:flex; flex-wrap:wrap; gap:.5rem}
+    .chip{padding:.5rem .75rem; background:var(--pink-100); color:var(--pink-800); border-radius:999px; font-size:.85rem; cursor:pointer; user-select:none}
+    .chip.active{background:var(--pink-500); color:#fff}
+    .grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1rem}
+    .card{background:#fff; border:1px solid rgba(0,0,0,.06); border-radius:18px; overflow:hidden; box-shadow:0 10px 20px rgba(0,0,0,.06); display:flex; flex-direction:column}
+    .thumb{aspect-ratio:4/5; background:linear-gradient(135deg,var(--pink-200),#fff); display:grid; place-items:center; position:relative; cursor:pointer;overflow: hidden;border-top-left-radius: 18px;border-top-right-radius: 18px}
+    .thumb img{width:100%; height:100%; object-fit:cover; object-position:center;display: block}
+    .badge{position:absolute; margin:.75rem; padding:.35rem .6rem; font-size:.75rem; background:var(--pink-500); color:#fff; border-radius:999px}
+    .info{padding:1rem}
+    .title{font-weight:600; margin:0 0 .25rem; display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient: vertical;overflow: hidden}
+    .meta{display:flex; align-items:center; justify-content:space-between; gap:.75rem}
+    .price{font-weight:700}
+    .actions{display:flex; gap:.5rem; margin-top:.75rem}
+    .add,.view{flex:1; border:0; padding:.65rem .85rem; border-radius:12px; font-weight:600; cursor:pointer}
+    .add{background:var(--pink-500); color:#fff}
+    .add:hover{background:var(--pink-600)}
+    .about{
+  padding:4rem 1rem;
+  background:var(--pink-50);
+  border-top:1px solid rgba(0,0,0,.05);
+  border-bottom:1px solid rgba(0,0,0,.05);
+}
+.about h2{
+  font-size:clamp(1.5rem, 3vw, 2rem);
+  font-weight:700;
+}
+
+    .view{background:#fff; border:1px solid rgba(0,0,0,.1)}
+    footer{padding:2rem 0; text-align:center; color:var(--muted)}
+    @media (max-width:1024px){.grid{grid-template-columns:repeat(3, minmax(0,1fr))} .content{grid-template-columns:1fr} .sidebar{position:static} .hero{grid-template-columns:1fr}}
+    @media (max-width:640px){.grid{grid-template-columns:repeat(2, minmax(0,1fr))} .brand h1{display:none} .searchbar input{width:58vw}}
+
+    /* Modal de detalle */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50}
+    .modal.open{display:flex}
+    .backdrop{position:absolute; inset:0; background:rgba(0,0,0,.35)}
+    .modal-card{position:relative; width:min(960px,92vw); background:#fff; border-radius:20px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.25); display:grid; grid-template-columns:1fr 1fr}
+    .modal-media{min-height:320px; background:linear-gradient(135deg,var(--pink-100),#fff)}
+    .modal-media img{width:100%; height:100%; object-fit:cover}
+    .modal-body{padding:1.25rem 1.25rem 1.5rem}
+    .close{position:absolute; top:.75rem; right:.75rem; background:#fff; border:1px solid rgba(0,0,0,.1); border-radius:999px; width:36px; height:36px; display:grid; place-items:center; cursor:pointer}
+    .pill{display:inline-block; padding:.35rem .6rem; font-size:.75rem; border-radius:999px; background:var(--pink-100); color:var(--pink-800); margin:.25rem 0 .5rem}
+    .qty{display:flex; align-items:center; gap:.5rem; margin:.75rem 0}
+    .qty button{width:32px; height:32px; border-radius:8px; border:1px solid rgba(0,0,0,.12); background:#fff; cursor:pointer}
+    .buy{display:flex; gap:.5rem}
+    .buy .btn{flex:1}
+    @media (max-width:800px){.modal-card{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#">
+        <h1>Agüita de Coco</h1>
+      </a>
+      <div class="searchbar">
+        <input id="q" type="search" placeholder="Buscar traje, color o talla…" />
+        <a class="cart" href="#carrito" title="Carrito">🛍️<small id="cart-count">0</small></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Nueva colección verano ☀️</h2>
+        <p>Colores rosita y cortes cómodos. Envíos a todo México. Cambios sin costo en 7 días.</p>
+        <a class="btn" href="#catalogo">Ver catálogo</a>
+      </div>
+      <div class="hero-card" style="background:linear-gradient(160deg,#fff,var(--pink-100)); display:grid; place-items:center">
+        <img src="coco.png" alt="Swimsuits" style="width:100%; height:260px; object-fit:cover; border-radius:16px">
+      </div>
+    </section>
+
+    <section class="content" id="catalogo">
+      <aside class="sidebar">
+        <h3>Categorías</h3>
+        <div class="chips" id="cats">
+          <span class="chip active" data-cat="todas">Todas</span>
+          <span class="chip" data-cat="bikinis">Bikinis</span>
+          <span class="chip" data-cat="enteros">Enteros</span>
+          <span class="chip" data-cat="coverups">Cover-ups</span>
+          <span class="chip" data-cat="accesorios">Accesorios</span>
+        </div>
+      </aside>
+
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+<section id="about" class="about">
+  <div class="container">
+    <h2 style="text-align:center; margin-bottom:1rem; color:var(--pink-800);">
+      ¿Quiénes somos?
+    </h2>
+     <strong><p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.7; color:var(--muted);">
+                   Somos Mel & Meli</p></strong>
+                    <p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.7; color:var(--muted);">Dos chicas egresadas de la carrera de Diseño de Modas con gran pasión por ella</p>
+                  <p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.7; color:var(--muted);">Agüitadecoco es nuestra marca y todo desde el diseño, patronaje y confección es 100% hecho por nosotras</p>
+                                    <p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.7; color:var(--muted);">Si buscas apoyar un emprendimiento local estás en el lugar correcto.</p>
+                                    <strong><p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.7; color:var(--muted);">Gracias</p></strong>
+
+    </p>
+  </div>
+</section>
+  <footer>© <span id="year"></span> Agüita de Coco</footer>
+
+  <!-- Modal Detalle -->
+  <div class="modal" id="modal">
+    <div class="backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <button class="close" title="Cerrar" data-close>✕</button>
+      <div class="modal-media"><img id="m-img" alt=""></div>
+      <div class="modal-body">
+        <span class="pill" id="m-cat"></span>
+        <h3 id="m-title" style="margin:.25rem 0 .5rem"></h3>
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:.35rem">
+          <strong id="m-price" style="font-size:1.15rem"></strong>
+          <span id="m-tallas" class="muted"></span>
+        </div>
+        <p id="m-desc" style="color:var(--muted); line-height:1.6"></p>
+        <div class="qty">
+          <span>Cantidad</span>
+          <button id="minus">−</button>
+          <span id="count">1</span>
+          <button id="plus">+</button>
+        </div>
+        <div class="buy">
+          <button class="btn" id="add-cart">Añadir al carrito</button>
+          <button class="btn" style="background:var(--pink-800)" id="buy-now">Comprar ahora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products=[
+      {id:1, title:'Bikini Rosa Sakura', price:599, cat:'bikinis', img:'Captura.PNG', badge:'Nuevo', color:'rosa', talla:'S M L', desc:'Bikini de tiro alto con tela suave y secado rápido. Forro doble y tirantes ajustables. Ideal para playa y alberca.'},
+      {id:2, title:'Entero Coral Sunset', price:699, cat:'enteros', img:'Captura1.PNG', color:'coral', talla:'S M', desc:'Traje de baño entero con escote en V y soporte medio. Tejido elástico que moldea sin apretar. Protección UV50+'},
+      {id:3, title:'Bikini Fucsia Wave', price:649, cat:'bikinis', img:'captura2.PNG', badge:'Top', color:'fucsia', talla:'M L', desc:'Bikini de corte clásico con top triangular y broche metálico. Resistente al cloro y al sol. Colores que no destiñen.'},
+      {id:4, title:'Cover-up Arena', price:429, cat:'coverups', img:'https://images.unsplash.com/photo-1520975922215-cf0f7c4236d3?q=80&w=1200&auto=format&fit=crop', color:'beige', talla:'Única', desc:'Salida de playa ligera tipo kimono, tela fresca y translúcida. Perfecta para complementar tu bikini favorito.'},
+      {id:5, title:'Entero Petal', price:719, cat:'enteros', img:'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=1200&auto=format&fit=crop', color:'rosa', talla:'S M L', desc:'Entero con espalda cruzada, compresión suave en abdomen y copas removibles. Costuras planas anti-rozaduras.'},
+      {id:6, title:'Bikini Blossom', price:629, cat:'bikinis', img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1200&auto=format&fit=crop', color:'pink', talla:'XS S', desc:'Bikini minimal con top deportivo y bottom de cobertura media. Ideal para actividades acuáticas.'},
+      {id:7, title:'Sombrero Rosé', price:299, cat:'accesorios', img:'https://images.unsplash.com/photo-1503342394121-4807946508e5?q=80&w=1200&auto=format&fit=crop', color:'rosé', talla:'Única', desc:'Sombrero de ala media en tono rosé, tejido ligero y banda interior cómoda. Protección para tus días de sol.'},
+      {id:8, title:'Cover-up Lino Rosa', price:489, cat:'coverups', img:'https://images.unsplash.com/photo-1520975922215-cf0f7c4236d3?q=80&w=1200&auto=format&fit=crop', color:'rosa', talla:'Única', desc:'Cover-up tipo vestido de lino mezcla, frescura total y caída suave. Pequeño lazo en cintura para ajustar.'}
+    ];
+
+    const grid=document.getElementById('grid');
+    const q=document.getElementById('q');
+    const cats=document.getElementById('cats');
+    const cartCount=document.getElementById('cart-count');
+    const year=document.getElementById('year');
+    year.textContent=new Date().getFullYear();
+
+    let cart=0; let activeCat='todas';
+
+    function cardTemplate(p){
+      return `
+        <article class="card" data-id="${p.id}">
+          <div class="thumb" data-view>
+            ${p.badge?`<span class='badge'>${p.badge}</span>`:''}
+            <img loading="lazy" src="${p.img}" alt="${p.title}">
+          </div>
+          <div class="info">
+            <h4 class="title">${p.title}</h4>
+            <div class="meta">
+              <span class="muted">Tallas: ${p.talla}</span>
+              <span class="price">$${p.price}</span>
+            </div>
+            <div class="actions">
+              <button class="view" data-view>Ver detalle</button>
+              <button class="add" data-add>Añadir</button>
+            </div>
+          </div>
+        </article>`
+    }
+
+    function render(list){
+      grid.innerHTML=list.map(cardTemplate).join('');
+    }
+
+    function applyFilters(){
+      const text=(q.value||'').toLowerCase().trim();
+      const filtered=products.filter(p=>{
+        const matchesCat=activeCat==='todas' || p.cat===activeCat;
+        const matchesText=!text || (p.title.toLowerCase().includes(text) || (p.color||'').toLowerCase().includes(text) || (p.talla||'').toLowerCase().includes(text));
+        return matchesCat && matchesText;
+      });
+      render(filtered);
+    }
+
+    // Eventos de filtros
+    q.addEventListener('input', applyFilters);
+    cats.addEventListener('click', (e)=>{
+      const chip=e.target.closest('.chip');
+      if(!chip) return;
+      [...cats.children].forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCat=chip.dataset.cat; applyFilters();
+    });
+
+    // Carrito y detalle
+    grid.addEventListener('click', (e)=>{
+      const card=e.target.closest('.card');
+      if(!card) return;
+      const id=+card.dataset.id;
+      const p=products.find(x=>x.id===id);
+      if(e.target.matches('[data-add]')){
+        cart++; cartCount.textContent=cart; e.target.textContent='Añadido ✓'; setTimeout(()=>e.target.textContent='Añadir', 1200); return;
+      }
+      if(e.target.matches('[data-view]') || e.target.closest('[data-view]')){
+        openModal(p);
+      }
+    });
+
+    // Modal
+    const modal=document.getElementById('modal');
+    const mImg=document.getElementById('m-img');
+    const mTitle=document.getElementById('m-title');
+    const mPrice=document.getElementById('m-price');
+    const mTallas=document.getElementById('m-tallas');
+    const mDesc=document.getElementById('m-desc');
+    const mCat=document.getElementById('m-cat');
+    const mCount=document.getElementById('count');
+    let qty=1; let current=null;
+
+    function openModal(p){
+      current=p; qty=1; mCount.textContent=qty;
+      mImg.src=p.img; mImg.alt=p.title; mTitle.textContent=p.title; mPrice.textContent=`$${p.price}`; mTallas.textContent=`Tallas: ${p.talla}`; mDesc.textContent=p.desc; mCat.textContent=p.cat.charAt(0).toUpperCase()+p.cat.slice(1);
+      modal.classList.add('open');
+    }
+    function closeModal(){ modal.classList.remove('open'); }
+    modal.addEventListener('click', (e)=>{ if(e.target.hasAttribute('data-close')) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+    document.getElementById('plus').onclick=()=>{ qty++; mCount.textContent=qty; };
+    document.getElementById('minus').onclick=()=>{ qty=Math.max(1,qty-1); mCount.textContent=qty; };
+    document.getElementById('add-cart').onclick=()=>{ cart+=qty; cartCount.textContent=cart; closeModal(); };
+    document.getElementById('buy-now').onclick=()=>{ cart+=qty; cartCount.textContent=cart; alert('Simulación: listo para pagar ✨'); closeModal(); };
+
+    // Inicial
+    render(products);
+  </script>
+</body>
+</html>
